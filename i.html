@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Bitcount:wght@100..900&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Poiret+One&display=swap"
+        rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" />
+
+
+    <style>
+        body {
+            background-color: #18171f;
+        }
+
+        h1 {
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        li {
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        input[type="range"]::-webkit-slider-thumb {
+            appearance: none;
+            height: 20px;
+            width: 20px;
+            background: white;
+            border-radius: 50%;
+            cursor: pointer;
+            margin-top: -6px;
+            box-shadow: 0 0 2px rgba(0, 0, 0, 0.5);
+        }
+
+        input[type="range"]::-webkit-slider-runnable-track {
+            height: 8px;
+            border-radius: 4px;
+        }
+
+        input[type="range"]::-moz-range-thumb {
+            height: 20px;
+            width: 20px;
+            background: white;
+
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+        }
+
+
+        input[type="range"]:hover::-webkit-slider-thumb {
+            background: #2b2b2c;
+            /* gray-300 */
+            border: 2px solid #3b82f6;
+            /* blue-500 */
+        }
+
+        input[type="range"]::-moz-range-track {
+            height: 8px;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+
+<body>
+
+   <body class="bg-gray-900 text-white min-h-screen flex flex-col items-center justify-start">
+
+  <!-- Title -->
+  <div class="mt-[100px] mb-[20px]">
+    <h1 class="text-gray-500 text-2xl font-semibold">Password Generator</h1>
+  </div>
+
+  <!-- Password Display -->
+  <div class="mb-[20px]">
+    <input
+      class="bg-gray-800 text-[24px] h-[68px] w-[420px] border-none outline-none p-[16px] rounded"
+      type="text"
+      placeholder="Password"
+      disabled
+    >
+  </div>
+
+  <!-- Password Length Section with Slider -->
+  <div class="mb-[20px] w-[420px] bg-gray-800 rounded p-4">
+    <div class="flex justify-between mb-2 p-[5px] font-semibold">
+      <p class="text-xl">Password length</p>
+      <span class="text-blue-500 text-2xl" id="length-value">0</span>
+    </div>
+    <input
+      id="length-slider"
+      type="range"
+      min="0"
+      max="20"
+      value="0"
+      class="w-full appearance-none bg-gray-700 rounded h-2 transition-all duration-300"
+    >
+
+    <div class="mt-[30px]">
+      <ul class="space-y-4 text-white">
+
+        <!-- Lowercase -->
+        <li>
+          <label for="lowercase" class="flex items-center gap-3 cursor-pointer select-none">
+            <input type="checkbox" id="lowercase" class="peer opacity-0 w-5 h-5 cursor-pointer" />
+            <span
+              class="relative w-5 h-5 border border-gray-600 bg-gray-800 rounded-sm flex items-center justify-center transition-all duration-200"
+            >
+              <i
+                class="fa-solid fa-check text-sm scale-0 peer-checked:scale-100 peer-checked:opacity-100 opacity-0 transition-all duration-200"
+                style="color: #2570e9;"
+              ></i>
+            </span>
+            Include lowercase letters
+          </label>
+        </li>
+
+        <!-- Uppercase -->
+        <li>
+          <label for="uppercase" class="flex items-center gap-3 cursor-pointer select-none">
+            <input type="checkbox" id="uppercase" class="peer opacity-0 w-5 h-5 cursor-pointer" />
+            <span
+              class="relative w-5 h-5 border border-gray-600 bg-gray-800 rounded-sm flex items-center justify-center transition-all duration-200"
+            >
+              <i
+                class="fa-solid fa-check text-sm scale-0 peer-checked:scale-100 peer-checked:opacity-100 opacity-0 transition-all duration-200"
+                style="color: #2570e9;"
+              ></i>
+            </span>
+            Include Uppercase letters
+          </label>
+        </li>
+
+        <!-- Numbers -->
+        <li>
+          <label for="numbers" class="flex items-center gap-3 cursor-pointer select-none">
+            <input type="checkbox" id="numbers" class="peer opacity-0 w-5 h-5 cursor-pointer" />
+            <span
+              class="relative w-5 h-5 border border-gray-600 bg-gray-800 rounded-sm flex items-center justify-center transition-all duration-200"
+            >
+              <i
+                class="fa-solid fa-check text-sm scale-0 peer-checked:scale-100 peer-checked:opacity-100 opacity-0 transition-all duration-200"
+                style="color: #2570e9;"
+              ></i>
+            </span>
+            Include Numbers
+          </label>
+        </li>
+
+        <!-- Symbols -->
+        <li>
+          <label for="symbols" class="flex items-center gap-3 cursor-pointer select-none">
+            <input type="checkbox" id="symbols" class="peer opacity-0 w-5 h-5 cursor-pointer" />
+            <span
+              class="relative w-5 h-5 border border-gray-600 bg-gray-800 rounded-sm flex items-center justify-center transition-all duration-200"
+            >
+              <i
+                class="fa-solid fa-check text-sm scale-0 peer-checked:scale-100 peer-checked:opacity-100 opacity-0 transition-all duration-200"
+                style="color: #2570e9;"
+              ></i>
+            </span>
+            Include Symbols
+          </label>
+        </li>
+
+      </ul>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+
+
+
+
+
+
+</html>

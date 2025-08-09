@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bitcount:wght@100..900&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Poiret+One&display=swap"
+    rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" />
+
+
+  <style>
+    body {
+      background-color: #18171f;
+    }
+
+    h1 {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    li {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    input[type="range"] {
+      cursor: pointer;
+      user-select: none;
+      -webkit-user-select: none;
+      -moz-user-select: none;
+      -ms-user-select: none;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      appearance: none;
+      height: 24px;
+      width: 24px;
+      background: white;
+      border-radius: 50%;
+      cursor: grab;
+      margin-top: -8px;
+      box-shadow: 0 0 2px rgba(0, 0, 0, 0.5);
+      transition: all 0.2s ease;
+    }
+
+    input[type="range"]:active::-webkit-slider-thumb {
+      cursor: grabbing;
+    }
+
+    input[type="range"]::-webkit-slider-runnable-track {
+      height: 12px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    input[type="range"]::-moz-range-thumb {
+      height: 24px;
+      width: 24px;
+      background: white;
+      border: none;
+      border-radius: 50%;
+      cursor: grab;
+      transition: all 0.2s ease;
+    }
+
+    input[type="range"]:active::-moz-range-thumb {
+      cursor: grabbing;
+    }
+
+    input[type="range"]:hover::-webkit-slider-thumb {
+      background: #f3f4f6;
+      border: 2px solid #3b82f6;
+      transform: scale(1.05);
+    }
+
+    input[type="range"]::-moz-range-track {
+      height: 12px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    /* Custom checkbox styling */
+    .peer:checked+span {
+      background-color: #1e40af !important;
+      /* dark blue background */
+      border-color: #1e40af !important;
+    }
+
+    .peer:checked+span i {
+      color: white !important;
+      transform: scale(1) !important;
+      opacity: 1 !important;
+    }
+
+    /* Remove default list styling and align properly */
+    ul {
+      list-style: none;
+      padding-left: 0;
+      margin-left: 0;
+    }
+  </style>
+</head>
+
+<body>
+
+  <body class="bg-gray-900 text-white min-h-screen flex flex-col items-center justify-start">
+
+    <!-- Title -->
+    <div class="mt-[100px] mb-[20px]">
+      <h1 class="text-gray-500 text-2xl font-semibold">Password Generator</h1>
+    </div>
+
+    <!-- Password Display -->
+    <div class="mb-[20px] relative flex items-center">
+      <input id="password-input" class="bg-gray-800 text-[24px] h-[68px] w-[420px] border-none outline-none p-[16px] pr-[60px] rounded" type="text"
+        placeholder="Password" disabled>
+      <span id="copied-msg" class="absolute right-16 top-1/2 transform -translate-y-1/2 text-green-500 text-sm font-semibold opacity-0 transition-opacity duration-300 select-none">Copied!</span>
+      <button id="copy-button" class="absolute right-3 top-1/2 transform -translate-y-1/2 p-2 rounded transition-all duration-200 opacity-0 invisible hover:bg-gray-700" onclick="copyPassword()">
+        <i class="fa-solid fa-copy text-blue-500 text-lg hover:text-blue-400"></i>
+      </button>
+    </div>
+
+    <!-- Password Length Section with Slider -->
+    <div class="mb-[20px] w-[420px] bg-gray-800 rounded p-4">
+      <div class="flex justify-between mb-2 p-[5px]  font-semibold">
+        <p class="text-xl">Password length</p>
+        <span class="text-blue-500 text-2xl" id="length-value">0</span>
+      </div>
+      <input id="length-slider" type="range" min="0" max="20" value="0"
+        class="w-full appearance-none bg-gray-700 rounded h-2 transition-all duration-300">
+
+      <div class="mt-[30px] mb-[30px]">
+        <ul id="options" class="space-y-4 text-white">
+
+          <!-- Lowercase -->
+          <li class="option-item text-lg">
+            <label for="lowercase" class="flex items-center gap-3 cursor-pointer select-none">
+              <input type="checkbox" id="lowercase" class="peer opacity-0 w-5 h-5 cursor-pointer">
+              <span
+                class="relative w-5 h-5 border border-gray-600 bg-gray-800 rounded-sm flex items-center justify-center transition-all duration-200">
+                <i class="fa-solid fa-check text-sm scale-0 peer-checked:scale-100 peer-checked:opacity-100 opacity-0 transition-all duration-200"
+                  style="color: #2570e9;"></i>
+              </span class="">
+              Include lowercase letters
+            </label>
+          </li>
+
+          <!-- Uppercase -->
+          <li class="option-item text-lg">
+            <label for="uppercase" class="flex items-center gap-3 cursor-pointer select-none">
+              <input type="checkbox" id="uppercase" class="peer opacity-0 w-5 h-5 cursor-pointer">
+              <span
+                class="relative w-5 h-5 border border-gray-600 bg-gray-800 rounded-sm flex items-center justify-center transition-all duration-200">
+                <i class="fa-solid fa-check text-sm scale-0 peer-checked:scale-100 peer-checked:opacity-100 opacity-0 transition-all duration-200"
+                  style="color: #2570e9;"></i>
+              </span>
+              Include Uppercase letters
+            </label>
+          </li>
+
+          <!-- Numbers -->
+          <li class="option-item text-lg">
+            <label for="numbers" class="flex items-center gap-3 cursor-pointer select-none">
+              <input type="checkbox" id="numbers" class="peer opacity-0 w-5 h-5 cursor-pointer">
+              <span
+                class="relative w-5 h-5 border border-gray-600 bg-gray-800 rounded-sm flex items-center justify-center transition-all duration-200">
+                <i class="fa-solid fa-check text-sm scale-0 peer-checked:scale-100 peer-checked:opacity-100 opacity-0 transition-all duration-200"
+                  style="color: #2570e9;"></i>
+              </span>
+              Include Numbers
+            </label>
+          </li>
+
+          <!-- Symbols -->
+          <li class="option-item text-lg">
+            <label for="symbols" class="flex items-center gap-3 cursor-pointer select-none">
+              <input type="checkbox" id="symbols" class="peer opacity-0 w-5 h-5 cursor-pointer">
+              <span
+                class="relative w-5 h-5 border border-gray-600 bg-gray-800 rounded-sm flex items-center justify-center transition-all duration-200">
+                <i class="fa-solid fa-check text-sm scale-0 peer-checked:scale-100 peer-checked:opacity-100 opacity-0 transition-all duration-200"
+                  style="color: #2570e9;"></i>
+              </span>
+              Include Symbols
+            </label>
+          </li>
+
+        </ul>
+      </div>
+
+      <div class="bg-gray-900 h-[60px] justify-between flex items-center px-[20px]">
+    <p class="text-xl font-semibold text-gray-500 strength-text" style="letter-spacing: 0.05em;">STRENGTH</p>
+    <div class="flex items-center gap-2">
+      <div class="strength-bar w-[10px] h-[32px] border border-white border-2 transition-all duration-300"></div>
+      <div class="strength-bar w-[10px] h-[32px] border border-white border-2 transition-all duration-300"></div>
+      <div class="strength-bar w-[10px] h-[32px] border border-white border-2 transition-all duration-300"></div>
+      <div class="strength-bar w-[10px] h-[32px] border border-white border-2 transition-all duration-300"></div>
+    </div>
+      </div>
+
+      <div class="mb-[20px] mt-[15px] flex justify-center">
+        <button id="generate-password" class="bg-blue-800 text-white px-4 py-2 rounded font-semibold text-lg hover:bg-blue-900 transition-in duration-400" style="letter-spacing: 0.1em;">GENERATE PASSWORD</button>
+      </div>
+
+    </div>
+
+  
+
+    <script src="script.js"></script>
+  </body>
+
+</html>
